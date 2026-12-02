@@ -59,7 +59,7 @@ int main(void){
     std::cout << " verification dure " << duration_verif.count() << "µs" << std::endl;
 
     auto start4 = high_resolution_clock::now();
-    std::partial_sort( cpteur.begin(), cpteur.begin() + 5, cpteur.end(), [](const auto& a, const auto& b) {return a.second > b.second;});
+    std::partial_sort( cpteur.begin(), cpteur.begin() + 5, cpteur.end(), [](const auto& a, const auto& b) {return a.second < b.second;});
     auto end4 = high_resolution_clock::now();
     auto duration_last = duration_cast<microseconds>(end4 - start4);
     std::cout << " tri partiel dure " << duration_last.count() << "µs" << std::endl;
