@@ -1,0 +1,47 @@
+Pseudo code :
+FONCTION resoudre(liste_codes_barres):
+    total_instructions = 0
+
+    POUR CHAQUE code DANS liste_codes_barres:
+        N = longueur(code)
+
+        // On teste chaque taille de motif k possible, de 1 jusqu'à la taille max N
+        POUR k DE 1 À N:
+            est_valide = VRAI
+
+            // On vérifie chaque position 'pos' à l'intérieur du motif (de 0 à k-1)
+            POUR pos DE 0 À k - 1:
+                couleur_attendue = VIDE
+
+                // On saute de k en k dans le code-barres à partir de 'pos'
+                POUR index DE pos À N - 1 AVEC UN PAS DE k:
+                    caractere = code[index]
+
+                    SI caractere != '?':
+                        SI couleur_attendue == VIDE:
+                            // C'est la première vraie couleur qu'on croise pour cette position
+                            couleur_attendue = caractere
+                        SINON SI caractere != couleur_attendue:
+                            // Conflit ! Deux couleurs différentes au même endroit du cycle
+                            est_valide = FAUX
+                            ARRÊTER la boucle index
+                        FIN SI
+                    FIN SI
+                FIN POUR
+
+                SI est_valide == FAUX:
+                    ARRÊTER la boucle pos
+                FIN SI
+            FIN POUR
+
+            // Si aucun conflit n'a été trouvé, k est la plus petite longueur possible !
+            SI est_valide == VRAI:
+                total_instructions = total_instructions + k
+                ARRÊTER la boucle k (on passe au code-barres suivant)
+            FIN SI
+        FIN POUR
+
+    FIN POUR
+
+    RETOURNER total_instructions
+FIN FONCTION
