@@ -62,15 +62,15 @@ int main (void){
     unordered_set <long long> liste;
     string filename = "input.txt";
     string elem = "";
-    //vector<string> entree;
+    std::vector<Bouton> Les_Boutons;
     fstream fs;
 
     fs.open(filename, std::ios::in);
-    if (!fs.is_open())
-    {
+    if (!fs.is_open()){
         cerr << "Erreur " << filename << "\n";
         return 1;
     }
+
     while(fs>>elem){
         std::string operation = elem.substr(1, elem.size() - 2);
         Bouton btn;
@@ -104,7 +104,7 @@ int main (void){
     int nbbouton = count(ligne.begin(), ligne.end(), '[');
 
 
-    std::vector<Bouton> Les_Boutons;
+    
     string entree;//on imagine que entree contient une operation
     //parsing des boutons
     for(int i = 0; i < nbbouton; ++i){
